@@ -13,11 +13,11 @@ extends Node
 ## - Camera open failure: error 4 or 5
 ## - Internal SDK exception: error 6
 
-var bridge: BlinkdGDNativeBridge
+var bridge: OlloGodotBridge
 var started: bool = false
 
 func _ready():
-	bridge = BlinkdGDNativeBridge.new()
+	bridge = OlloGodotBridge.new()
 
 	# Optional: specify model path if needed
 	# Example:
@@ -28,16 +28,7 @@ func _ready():
 		print("[OK] Ollo SDK started (Auto-capture mode)")
 		print("Version: ", bridge.get_version())
 	else:
-		var err = bridge.get_last_error()
-		match err:
-			2, 3:
-				push_error("[!] Ollo: failed to load model file (check model path or permissions)")
-			4, 5:
-				push_error("[!] Ollo: failed to open camera (is another app using it?)")
-			6:
-				push_error("[!] Ollo: internal runtime exception")
-			_:
-				push_error("[!] Ollo: unknown initialization error (code %d)" % err)
+		push_error("[!] Ollo SDK: " + bridge.get_last_error_string())
 
 func _process(_delta: float) -> void:
 	if started:

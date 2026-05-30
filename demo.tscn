@@ -26,7 +26,14 @@ environment = ExtResource("2_0bhed")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="Label" type="Label" parent="CanvasLayer"]
+[node name="EventLabel" type="Label" parent="CanvasLayer"]
 offset_left = 10.0
 offset_top = 10.0
 text = "Blinks: 0"
+
+[node name="StateLabel" type="Label" parent="CanvasLayer"]
+offset_left = 9.0
+offset_top = 612.0
+offset_right = 74.0
+offset_bottom = 635.0
+text = "Eyes status"
